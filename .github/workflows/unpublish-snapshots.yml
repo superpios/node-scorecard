@@ -3,6 +3,8 @@ name: Unpublish node snapshots
 # The collector host has pushed snapshot JSON straight to main with the
 # GitHub Contents API. Those commits bypass .gitignore. This job deletes the
 # files again so Pages and raw GitHub stop serving them.
+# solana-devnet-public.json is included because the collector still pushes it
+# hourly; Jekyll exclude alone would leave the file on main and on raw GitHub.
 on:
   push:
     branches: [main]
@@ -15,6 +17,7 @@ on:
       - history.jsonl
       - trends.jsonl
       - akash-history.jsonl
+      - solana-devnet-public.json
 
 permissions:
   contents: write
@@ -36,6 +39,7 @@ jobs:
             history.jsonl
             trends.jsonl
             akash-history.jsonl
+            solana-devnet-public.json
           )
           removed=0
           for f in "${files[@]}"; do
